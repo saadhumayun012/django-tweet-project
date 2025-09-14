@@ -3,5 +3,16 @@
 {% block title %} Tweet Home {% endblock %}
 
 {% block content %}
-    <h1>TEST</h1>
+    {% for tweet in tweets %}
+        <div class="card" style="width: 18rem;">
+            {% if tweet.tweet_photo %}
+                <img src="{{ tweet.tweet_photo.url }}" class="card-img-top" alt="tweet photo">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">Posted by: {{ tweet.tweet_user.username }}</h5>
+                <p class="card-text">{{ tweet.tweet_text }}</p>
+                {% comment %} <a href="#" class="btn btn-primary">Go somewhere</a> {% endcomment %}
+            </div>
+        </div>
+    {% endfor %}
 {% endblock %}
