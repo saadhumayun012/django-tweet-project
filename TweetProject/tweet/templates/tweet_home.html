@@ -3,16 +3,23 @@
 {% block title %} Tweet Home {% endblock %}
 
 {% block content %}
+<div class="container py-4">
+  <a href="{% url 'tweet_create' %}" class="btn btn-outline-secondary btn-sm mb-4">Create Tweet</a>
+
+  <div class="row g-4">
     {% for tweet in tweets %}
-        <div class="card" style="width: 18rem;">
-            {% if tweet.tweet_photo %}
-                <img src="{{ tweet.tweet_photo.url }}" class="card-img-top" alt="tweet photo">
-            {% endif %}
-            <div class="card-body">
-                <h5 class="card-title">Posted by: {{ tweet.tweet_user.username }}</h5>
-                <p class="card-text">{{ tweet.tweet_text }}</p>
-                {% comment %} <a href="#" class="btn btn-primary">Go somewhere</a> {% endcomment %}
-            </div>
+      <div class="col-md-4 col-sm-6">
+        <div class="card" style="width: 100%;">
+          {% if tweet.tweet_photo %}
+            <img src="{{ tweet.tweet_photo.url }}" class="card-img-top" alt="tweet photo">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">Posted by: {{ tweet.tweet_user.username }}</h5>
+            <p class="card-text">{{ tweet.tweet_text }}</p>
+          </div>
         </div>
+      </div>
     {% endfor %}
+  </div>
+</div>
 {% endblock %}

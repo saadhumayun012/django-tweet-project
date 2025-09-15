@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block title %} Tweet Create {% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+
+ <a href="{% url 'tweet_home' %}" class="btn btn-outline-secondary btn-sm mt-4">Back to tweets home</a>
+</div>
+{% endblock %}
