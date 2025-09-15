@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+
+{% block title %}Tweet Delete{% endblock %}
+
+{% block content %}
+    <h2>Are you sure you want to delete this tweet?</h2>
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-outline-danger btn-sm"type=submit>Delete</button>
+    </form>
+    <a href="{% url 'tweet_home' %}" class="btn btn-outline-secondary btn-sm mt-4">Back to tweets home</a>
+{% endblock %}

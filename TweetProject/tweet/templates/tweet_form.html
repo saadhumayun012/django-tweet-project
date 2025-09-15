@@ -4,12 +4,18 @@
 
 {% block content %}
 <div class="container py-4">
+  {% if form.instance.pk %}
+    <h2>Edit Tweet:</h2>
+    {% else %}
+    <h2>Create Tweet:</h2>
+    {% endif %}
   <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit" class="btn btn-primary">Submit</button>
+    <button type="submit" class="btn btn-outline-primary btn-sm">Submit</button>
   </form>
 
  <a href="{% url 'tweet_home' %}" class="btn btn-outline-secondary btn-sm mt-4">Back to tweets home</a>
+
 </div>
 {% endblock %}
