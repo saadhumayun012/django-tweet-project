@@ -17,10 +17,12 @@
             <h5 class="card-title">Posted by: {{ tweet.tweet_user.username }}</h5>
             <p class="card-text">{{ tweet.tweet_text }}</p>
           </div>
+          {% if request.user == tweet.tweet_user %}
           <div class="d-flex gap-2 mt-3 mb-2 pt-2 border-top justify-content-around">
             <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-outline-primary btn-sm">Edit Tweet</a>
             <a href="{% url 'tweet_delete' tweet.id %}" class="btn btn-outline-danger btn-sm">Delete Tweet</a>
           </div>
+          {% endif %}
         </div>
       </div>
     {% endfor %}
