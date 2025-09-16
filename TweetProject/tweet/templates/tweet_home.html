@@ -6,26 +6,31 @@
 <div class="container py-4">
   <a href="{% url 'tweet_create' %}" class="btn btn-outline-secondary btn-sm mb-4">Create Tweet</a>
 
-  <div class="row g-4">
-    {% for tweet in tweets %}
-      <div class="col-md-4 col-sm-6">
-        <div class="card" style="width: 100%;">
-          {% if tweet.tweet_photo %}
-            <img src="{{ tweet.tweet_photo.url }}" class="card-img-top" alt="tweet photo">
-          {% endif %}
-          <div class="card-body">
-            <h5 class="card-title">Posted by: {{ tweet.tweet_user.username }}</h5>
-            <p class="card-text">{{ tweet.tweet_text }}</p>
+  {% if tweets %}
+    <div class="row g-4">
+      {% for tweet in tweets %}
+        <div class="col-md-4 col-sm-6">
+          <div class="card" style="width: 100%;">
+            {% if tweet.tweet_photo %}
+              <img src="{{ tweet.tweet_photo.url }}" class="card-img-top" alt="tweet photo">
+            {% endif %}
+            <div class="card-body">
+              <h5 class="card-title">Posted by: {{ tweet.tweet_user.username }}</h5>
+              <p class="card-text">{{ tweet.tweet_text }}</p>
+            </div>
+            {% if request.user == tweet.tweet_user %}
+            <div class="d-flex gap-2 mt-3 mb-2 pt-2 border-top justify-content-around">
+              <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-outline-primary btn-sm">Edit Tweet</a>
+              <a href="{% url 'tweet_delete' tweet.id %}" class="btn btn-outline-danger btn-sm">Delete Tweet</a>
+            </div>
+            {% endif %}
           </div>
-          {% if request.user == tweet.tweet_user %}
-          <div class="d-flex gap-2 mt-3 mb-2 pt-2 border-top justify-content-around">
-            <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-outline-primary btn-sm">Edit Tweet</a>
-            <a href="{% url 'tweet_delete' tweet.id %}" class="btn btn-outline-danger btn-sm">Delete Tweet</a>
-          </div>
-          {% endif %}
         </div>
-      </div>
-    {% endfor %}
-  </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <h2>No tweets are found</h2>
+    <a href="{% url 'tweet_home' %}" class="btn btn-outline-secondary btn-sm mt-4">Back to tweets home</a>
+  {% endif %}
 </div>
 {% endblock %}

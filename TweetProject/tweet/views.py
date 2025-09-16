@@ -3,9 +3,14 @@ from .models import Tweet
 from .forms import TweetForm, UserRegisterForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login
+from django.db.models import Q
 # Create your views here.
 def tweet_home(request):
-    tweets = Tweet.objects.all().order_by('-created_at')
+    query = request.GET.get('q')
+    if query:
+        tweets = Tweet.objects.filter(Q(tweet_user__username__icontains=query)).order_by('-created_at')
+    else:
+        tweets = Tweet.objects.all().order_by('-created_at')
     return render(request, 'tweet_home.html', {"tweets": tweets})
 
 @login_required

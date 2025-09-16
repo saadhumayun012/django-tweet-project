@@ -16,23 +16,30 @@
 
         <!--Tweet Button -->
         <a href="{% url 'tweet_home' %}" class="btn btn-primary me-3">
-          <i class="bi bi-pencil-square me-1"></i> Tweet
+          <i class="bi bi-pencil-square me-1"></i> Tweet Home
         </a>
 
+        <!-- Username -->
+        {% if user.is_authenticated %}
+        <p class="fw-bold my-0 mx-3">Hi, {{ request.user.username }}</p>
+        {% endif %}
+
         <!--Search Bar -->
-        <form class="d-flex mx-auto w-50" role="search">
+        <form class="d-flex mx-auto w-50" role="search" method="get" action="{% url 'tweet_home' %}">
           <input
             class="form-control me-2"
             type="search"
-            placeholder="Search"
+            name="q"
+            placeholder="Search by username..."
             aria-label="Search"
+            value="{{ request.GET.q }}"
           />
           <button class="btn btn-outline-success" type="submit">
             Search
           </button>
         </form>
 
-        <!-- Right Buttons -->
+        <!-- Regsiterion Buttons -->
         {% if user.is_authenticated %}
         <form method="post" action="{%url 'logout'%}">
               {% csrf_token %}
